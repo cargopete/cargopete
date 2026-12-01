@@ -16,13 +16,13 @@ At Fathom, I build Rust services for an AI data platform.
 
 ### burrmill | Query engine
 
-I built a SQL engine over sealed Parquet segments in DuckDB’s dialect, with DataFusion as the planner and executor and checked arithmetic that refuses on overflow instead of wrapping. Byte-identical to DuckDB on every authored view of the nests it replaced it on. 0.65x DuckDB 1.5.4’s time on a warm view benchmark (25 Sep, lower is faster), slower per statement in production. Apache-2.0.
+I built a SQL engine over sealed Parquet segments in DuckDB’s dialect, with DataFusion as the planner and executor and checked arithmetic that refuses on overflow instead of wrapping. Byte-identical to DuckDB on every authored view of the nests it replaced it on. 0.65x DuckDB 1.5.4’s time on a warm view benchmark (25 Sep, lower is faster), slower per statement in production. MIT OR Apache-2.0.
 
 [Source & documentation](https://github.com/nuthatch-org/burrmill) · [Browser demo](https://burrmill-demo.vercel.app)
 
 ### nuthatch | Data infrastructure
 
-Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL on burrmill and over MCP. Self-hosted, Apache-2.0. A self-hosted indexing system, with its runtime, storage and query interfaces available as public source. It is the data source behind lodestar-dashboard.com.
+Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL on burrmill and over MCP. Self-hosted, MIT OR Apache-2.0. A self-hosted indexing system, with its runtime, storage and query interfaces available as public source. It is the data source behind lodestar-dashboard.com.
 
 [Project & documentation](https://nuthatch-indexer.com) · [Source](https://github.com/nuthatch-org/nuthatch)
 
