@@ -21,6 +21,8 @@ const squash = (s) => s.normalize('NFKC').replace(/\s+/g, '');
 const haystack = squash(text);
 
 const expected = [
+  resume.page.headline, resume.intro, resume.tenure,
+  ...resume.openSource.building.map((p) => p.text),
   ...resume.jobs.flatMap((j) => [j.company, j.role, j.org, j.from, j.to, j.where, ...j.points]),
   ...resume.scope.in,
   ...resume.scope.out,
@@ -33,5 +35,10 @@ for (const s of expected) {
     console.error('src/data/resume.ts has changed since the PDF was built. Run `yatr resume-pdf` and commit both.');
     process.exit(1);
   }
+}
+const order = [resume.openSource.buildingHeading, resume.history.heading].map((s) => haystack.indexOf(squash(s)));
+if (order[0] < 0 || order[0] > order[1]) {
+  console.error('resume-pdf check: "Building now" is not above the work history in the PDF');
+  process.exit(1);
 }
 console.log(`resume-pdf check: all ${expected.length} strings from src/data/resume.ts are in ${doc.numPages === 1 ? 'the one-page' : `the ${doc.numPages}-page`} PDF`);

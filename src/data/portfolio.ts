@@ -1,18 +1,44 @@
 export const portfolio = {
   role: 'Senior Rust engineer',
-  focus: 'AI dev tooling',
-  tagline: 'making ai agents accessible to humans ❤️',
+  focus: 'Databases and query engines',
+  tagline: 'Rust, SQL and Parquet, built in public.',
   headline: 'I write the part that has to stay up.',
-  summary: 'I build kitbag, a Rust CLI that carries AI agent setups between coding tools, and nuthatch, an open-source Rust EVM indexer. I created Matchstick, The Graph’s subgraph testing framework. Production software since 2019.',
+  summary: 'I wrote burrmill, a SQL engine in Rust over Parquet that speaks DuckDB’s dialect. It runs on DataFusion and Arrow, and it is the query engine inside nuthatch, my open-source Rust EVM indexer. I created Matchstick, The Graph’s subgraph testing framework. Production software since 2019.',
   current: 'At Fathom, I build Rust services for an AI data platform.',
   // The hero's stat panel. Each case study's result carries a different figure, so none repeats.
   figures: [
     { name: 'Matchstick', figure: '684,284', text: 'npm downloads of matchstick-as in the year to 19 Nov 2026' },
-    { name: 'nuthatch', figure: '137', text: 'releases, from v0.0.1 on 14 Jul 2026 to v5.24.1 on 26 Nov 2026' },
+    { name: 'nuthatch', figure: '140', text: 'releases, from v0.0.1 on 14 Jul 2026 to v5.25.0 on 1 Dec 2026' },
     { name: 'Graphcast', figure: '53,119', text: 'crates.io downloads of graphcast-sdk, as of Nov 2026' },
   ],
-  contact: 'For AI dev tooling, Rust backend or distributed systems work, send me the problem, the team and the constraints.',
+  contact: 'For database, query-engine, Rust backend or distributed systems work, send me the problem, the team and the constraints.',
   selected: [
+    {
+      id: 'burrmill', name: 'burrmill', label: 'Query engine',
+      context: 'Independent open source · 2026',
+      title: 'DuckDB’s dialect, over sealed Parquet.',
+      problem: 'nuthatch embedded DuckDB, which brought C++ into a Rust binary. DuckDB errors on HUGEINT overflow, but in the 1.5 line not watertightly.',
+      contribution: 'I built a SQL engine over sealed Parquet segments in DuckDB’s dialect, with DataFusion as the planner and executor and checked arithmetic that refuses on overflow instead of wrapping.',
+      result: 'Byte-identical to DuckDB on every authored view of the nests it replaced it on. 0.65x DuckDB 1.5.4’s time on a warm view benchmark (25 Sep, lower is faster), slower per statement in production. Apache-2.0.',
+      tags: ['Rust', 'SQL', 'DataFusion', 'Parquet'],
+      links: [
+        { label: 'Source & documentation', href: 'https://github.com/nuthatch-org/burrmill' },
+        { label: 'Browser demo', href: 'https://burrmill-demo.vercel.app' },
+      ],
+    },
+    {
+      id: 'nuthatch', name: 'nuthatch', label: 'Data infrastructure',
+      context: 'Independent open source',
+      title: 'From chain events to a queryable data service.',
+      problem: 'Applications need indexed blockchain data without depending on a hosted indexing provider.',
+      contribution: 'Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL on burrmill and over MCP. Self-hosted, Apache-2.0.',
+      result: 'A self-hosted indexing system, with its runtime, storage and query interfaces available as public source. It is the data source behind lodestar-dashboard.com.',
+      tags: ['Rust', 'Parquet', 'SQL', 'MCP'],
+      links: [
+        { label: 'Project & documentation', href: 'https://nuthatch-indexer.com' },
+        { label: 'Source', href: 'https://github.com/nuthatch-org/nuthatch' },
+      ],
+    },
     {
       id: 'kitbag', name: 'kitbag', label: 'AI dev tooling',
       context: 'Independent open source · 2026',
@@ -24,19 +50,6 @@ export const portfolio = {
       tags: ['Rust', 'CLI', 'MCP', 'AI agents'],
       links: [
         { label: 'Source & documentation', href: 'https://github.com/cargopete/kitbag' },
-      ],
-    },
-    {
-      id: 'nuthatch', name: 'nuthatch', label: 'Data infrastructure',
-      context: 'Independent open source',
-      title: 'From chain events to a queryable data service.',
-      problem: 'Applications need indexed blockchain data without depending on a hosted indexing provider.',
-      contribution: 'Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL and MCP.',
-      result: 'A self-hosted indexing system, with its runtime, storage and query interfaces available as public source. It is the data source behind lodestar-dashboard.com.',
-      tags: ['Rust', 'Parquet', 'SQL', 'MCP'],
-      links: [
-        { label: 'Project & documentation', href: 'https://nuthatch-indexer.com' },
-        { label: 'Source', href: 'https://github.com/nuthatch-org/nuthatch' },
       ],
     },
     {

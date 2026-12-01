@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 
 import { resume } from '../data/resume';
 
-const { contact, history, scope, close } = resume;
+const { contact, history, openSource, scope, close } = resume;
 const jobs = resume.jobs.map((job) => ({ ...job, when: `${job.from} - ${job.to} · ${job.where}` }));
 ---
 
@@ -18,11 +18,35 @@ const jobs = resume.jobs.map((job) => ({ ...job, when: `${job.from} - ${job.to} 
       <p class="fd-kicker rise rise-1">{contact.location}</p>
       <h1 class="display rise rise-2">{resume.page.headline}</h1>
       <p class="lede rise rise-2" style="max-width: 48ch;">
-        {resume.tenure} {resume.accountant}
+        {resume.intro} {resume.tenure} {resume.accountant}
       </p>
       <div class="btn-row rise rise-3">
         <a class="fd-btn fd-btn--primary" href="/resume/petko-pavlovski-resume.pdf" download>Download CV <span class="mono">PDF</span></a>
         <a class="fd-btn fd-btn--ghost" href="/#building">See what I am building <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- BUILDING -->
+  <section id="building-now">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <p class="fd-kicker">Open source</p>
+        <h2 class="fd-h1 display-sm">{openSource.buildingHeading}</h2>
+      </div>
+
+      <div class="timeline">
+        {openSource.building.map((p) => (
+          <div class="job job--now" data-reveal>
+            <div class="job-head">
+              <h3><a href={`https://${p.meta}`} rel="external noopener">{p.names.join(' and ')}</a></h3>
+            </div>
+            <div class="job-when">{p.meta}</div>
+            <ul><li>{p.text[0].toUpperCase() + p.text.slice(1)}</li></ul>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -98,7 +122,7 @@ const jobs = resume.jobs.map((job) => ({ ...job, when: `${job.from} - ${job.to} 
         </div>
         <div class="links">
           <a href={`https://${contact.github}`}>{contact.github}</a>
-          <a href="https://github.com/nuthatch-org" rel="external noopener">The Night's Watch</a>
+          <a href="https://github.com/nuthatch-org" rel="external noopener">Nuthatch</a>
         </div>
       </div>
     </div>

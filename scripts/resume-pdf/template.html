@@ -22,8 +22,8 @@
   html, body { background: var(--ground); }
   body {
     width: 210mm; height: 297mm; position: relative; overflow: hidden;
-    padding: 12mm 15mm 0;
-    font: 400 9pt/1.42 'Plex Sans', sans-serif; color: var(--ink);
+    padding: 10mm 15mm 0;
+    font: 400 9pt/1.36 'Plex Sans', sans-serif; color: var(--ink);
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .mono { font-family: 'Plex Mono', monospace; }
@@ -39,31 +39,35 @@
   .contact { font-size: 7.4pt; line-height: 1.6; text-align: right; color: var(--ink); padding-top: 1mm; }
   .contact .prompt { color: var(--spine); }
   .contact .loc { color: var(--faint); }
-  .intro { margin-top: 4mm; font-size: 9.2pt; line-height: 1.5; max-width: 158mm; }
+  .intro { margin-top: 3mm; font-size: 9.2pt; line-height: 1.5; max-width: 180mm; }
 
-  .ledger { margin-top: 4mm; display: grid; grid-template-columns: 30mm 7mm 1fr; }
+  .ledger { margin-top: 3mm; display: grid; grid-template-columns: 30mm 7mm 1fr; }
   .rail { font-size: 7pt; line-height: 1.5; padding-top: 1px; }
   .rail .to { color: var(--faint); }
   .spine { position: relative; }
   .spine::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.2px; background: var(--spine); }
   .spine.tick::after { content: ''; position: absolute; left: -1.4mm; top: 2mm; width: 2.8mm; height: 1.2px; background: var(--spine); }
-  .ledger .body { padding-bottom: 2mm; }
+  .ledger .body { padding-bottom: 1.2mm; }
   .ledger h2 { font-size: 10.2pt; font-weight: 600; }
   .lede { font-size: 7.8pt; color: var(--faint); line-height: 1.45; margin-top: 0.8mm; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .job-head .role { color: var(--muted); }
   .job-head .where { font-size: 7pt; color: var(--faint); white-space: nowrap; }
-  .job ul { margin-top: 0.4mm; font-size: 8.5pt; line-height: 1.4; }
+  .job ul { margin-top: 0.4mm; font-size: 8.4pt; line-height: 1.3; }
   .footing { border-top: 3px double var(--spine); color: var(--spine); font-size: 7.8pt; font-weight: 600; padding-top: 1mm; width: 11mm; }
   .footing-text { font-size: 8.3pt; color: var(--faint); padding-top: 1mm; }
 
-  section { margin-top: 2.4mm; border-top: 1px solid var(--rule); padding-top: 2.2mm; }
+  section { margin-top: 2mm; border-top: 1px solid var(--rule); padding-top: 1.6mm; }
   section h2 { font-size: 9.8pt; font-weight: 600; margin-bottom: 1.2mm; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
-  .project { font-size: 7.9pt; line-height: 1.38; margin-bottom: 1mm; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow { columns: 2; column-gap: 8mm; }
+  .project { break-inside: avoid; font-size: 7.8pt; line-height: 1.32; margin-bottom: 0.7mm; }
   .project .meta { font-size: 6.7pt; color: var(--faint); }
+  .flow .meta { white-space: nowrap; }
+  .three .meta { display: block; font-size: 6.3pt; letter-spacing: -0.04em; }
   .scope-label { font-size: 7.6pt; font-weight: 600; margin-bottom: 0.8mm; }
-  .scope ul { font-size: 7.6pt; line-height: 1.36; }
+  .scope ul { font-size: 7.4pt; line-height: 1.25; }
 
   footer { position: absolute; left: 15mm; right: 15mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 6pt; color: var(--faint); }
 </style>
@@ -72,7 +76,7 @@
   <header>
     <div>
       <h1>{{name}}</h1>
-      <p class="tagline"><span>{{tagline.lead}}</span> · {{tagline.rest}}</p>
+      <p class="tagline"><span>{{page.headline}}</span></p>
     </div>
     <div class="contact mono">
       <div><span class="prompt">$</span> {{contact.email}}</div>
@@ -85,6 +89,11 @@
 
   <p class="intro">{{intro}}</p>
 
+  <section>
+    <h2>{{openSource.buildingHeading}}</h2>
+    <div class="flow">{{openSource.building}}</div>
+  </section>
+
   <div class="ledger">
     <div></div><div class="spine"></div>
     <div class="body"><h2>{{history.heading}}</h2><p class="lede">{{history.lede}}</p></div>
@@ -94,11 +103,8 @@
   </div>
 
   <section>
-    <h2>{{openSource.heading}}</h2>
-    <div class="cols">
-      <div>{{openSource.building}}</div>
-      <div>{{openSource.shipped}}</div>
-    </div>
+    <h2>{{openSource.shippedHeading}}</h2>
+    <div class="cols three">{{openSource.shipped}}</div>
   </section>
 
   <section class="scope">

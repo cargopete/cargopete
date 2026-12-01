@@ -22,9 +22,8 @@ export interface Project {
 
 export const resume = {
   name: 'Petko (Pete) Pavlovski',
-  tagline: ['Senior Rust engineer', 'AI dev tooling, indexers, P2P protocols, and the tooling around them.'],
-  intro: 'I write the part that has to stay up.',
-  tenure: 'Shipping production software since 2019.',
+  intro: 'I build a SQL engine in Rust over Parquet in DuckDB’s dialect, on DataFusion, and the indexer that uses it.',
+  tenure: 'Production software since 2019.',
   accountant: 'Accountant before that, which is where the habit of checking the number twice comes from.',
   footing: { figure: '2019', text: 'In production since 2019.' },
 
@@ -41,7 +40,7 @@ export const resume = {
     title: 'CV - Petko (Pete) Pavlovski',
     description:
       "Senior Rust engineer at Fathom, building kitbag and nuthatch. Production software since 2019. Previously The Graph, Kraken and OVO Energy.",
-    headline: 'Senior Rust engineer.',
+    headline: 'Senior Rust engineer, databases and query engines.',
   },
 
   history: {
@@ -124,17 +123,23 @@ export const resume = {
   ] as Job[],
 
   openSource: {
-    heading: 'Building now, and shipped and still running.',
+    buildingHeading: 'Building now',
+    shippedHeading: 'Shipped and still running',
     building: [
       {
-        names: ['kitbag'],
-        text: 'a Rust CLI that carries AI agent setups (MCP servers, rules, skills) between Claude Code, Cursor, Codex, Gemini CLI and Claude Desktop. Secrets become env refs; every apply is undoable.',
-        meta: 'github.com/cargopete/kitbag',
+        names: ['burrmill'],
+        text: 'a SQL engine in Rust over sealed Parquet segments, in DuckDB’s dialect, on DataFusion and Arrow, with checked integer arithmetic. The query engine inside nuthatch.',
+        meta: 'github.com/nuthatch-org/burrmill',
       },
       {
         names: ['nuthatch'],
         text: 'a self-hosted blockchain indexer in Rust. Follows the chain, seals history into Parquet and serves SQL and MCP.',
         meta: 'nuthatch-indexer.com',
+      },
+      {
+        names: ['kitbag'],
+        text: 'a Rust CLI that carries AI agent setups (MCP servers, rules, skills) between Claude Code, Cursor, Codex, Gemini CLI and Claude Desktop. Secrets become env refs; every apply is undoable.',
+        meta: 'github.com/cargopete/kitbag',
       },
       {
         names: ['redstart'],
@@ -159,7 +164,7 @@ export const resume = {
         meta: 'GraphOps, a Graph core dev team, 2022-2025',
       },
       {
-        names: ['The Night’s Watch'],
+        names: ['Nuthatch'],
         text: 'the unglamorous half of The Graph: indexers, gateways, data services, judges and doctors. Lodestar, Dispatch, Foghorn, horizon-doctor, Graphite, and learn-thegraph.com.',
         meta: 'github.com/nuthatch-org',
       },
@@ -177,8 +182,9 @@ export const resume = {
     inLabel: 'In scope',
     outLabel: 'Working preferences',
     in: [
-      'AI dev tooling: agent setups, MCP and the CLIs around them',
+      'Query engines and SQL over Parquet in Rust',
       'Rust backends, services and CLIs',
+      'AI dev tooling: agent setups, MCP and the CLIs around them',
       'Distributed systems and P2P protocol work',
       'Blockchain indexing and data infrastructure',
       'Developer tooling, languages and testing frameworks',
@@ -196,7 +202,7 @@ export const resume = {
   close: {
     kicker: 'Contact',
     heading: 'Mail is the fastest way.',
-    lede: 'For AI dev tooling, Rust backend or distributed systems work, send me the problem, the team and the constraints.',
+    lede: 'For database, query-engine, Rust backend or distributed systems work, send me the problem, the team and the constraints.',
   },
 
   pdf: {
