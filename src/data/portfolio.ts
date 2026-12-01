@@ -19,7 +19,7 @@ export const portfolio = {
       title: 'DuckDB’s dialect, over sealed Parquet.',
       problem: 'nuthatch embedded DuckDB, which brought C++ into a Rust binary. DuckDB errors on HUGEINT overflow, but in the 1.5 line not watertightly.',
       contribution: 'I built a SQL engine over sealed Parquet segments in DuckDB’s dialect, with DataFusion as the planner and executor and checked arithmetic that refuses on overflow instead of wrapping.',
-      result: 'Byte-identical to DuckDB on every authored view of the nests it replaced it on. 0.65x DuckDB 1.5.4’s time on a warm view benchmark (25 Sep, lower is faster), slower per statement in production. Apache-2.0.',
+      result: 'Byte-identical to DuckDB on every authored view of the nests it replaced it on. 0.65x DuckDB 1.5.4’s time on a warm view benchmark (25 Sep, lower is faster), slower per statement in production. MIT OR Apache-2.0.',
       tags: ['Rust', 'SQL', 'DataFusion', 'Parquet'],
       links: [
         { label: 'Source & documentation', href: 'https://github.com/nuthatch-org/burrmill' },
@@ -31,7 +31,7 @@ export const portfolio = {
       context: 'Independent open source',
       title: 'From chain events to a queryable data service.',
       problem: 'Applications need indexed blockchain data without depending on a hosted indexing provider.',
-      contribution: 'Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL on burrmill and over MCP. Self-hosted, Apache-2.0.',
+      contribution: 'Built a Rust indexer that follows the chain, seals data into Parquet and serves queries through SQL on burrmill and over MCP. Self-hosted, MIT OR Apache-2.0.',
       result: 'A self-hosted indexing system, with its runtime, storage and query interfaces available as public source. It is the data source behind lodestar-dashboard.com.',
       tags: ['Rust', 'Parquet', 'SQL', 'MCP'],
       links: [

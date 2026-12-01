@@ -39,7 +39,7 @@ export const resume = {
   page: {
     title: 'CV - Petko (Pete) Pavlovski',
     description:
-      "Senior Rust engineer at Fathom, building kitbag and nuthatch. Production software since 2019. Previously The Graph, Kraken and OVO Energy.",
+      "Databases and query engines. I wrote burrmill, a SQL engine in Rust over Parquet in DuckDB’s dialect, inside nuthatch. Senior Rust engineer at Fathom. Production software since 2019. Previously The Graph, Kraken and OVO Energy.",
     headline: 'Senior Rust engineer, databases and query engines.',
   },
 
@@ -177,7 +177,7 @@ export const resume = {
     // The page links "LinkedIn" between these two halves.
     lede: [
       'If you want to talk, reach me on',
-      'or by email. My focus is AI and developer tooling, Rust backend engineering and distributed systems.',
+      'or by email. My focus is databases and query engines, Rust backend engineering and distributed systems.',
     ],
     inLabel: 'In scope',
     outLabel: 'Working preferences',
