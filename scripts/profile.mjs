@@ -27,7 +27,7 @@ ${p.links.map(l => `[${l.label}](${l.href})`).join(' · ')}`).join('\n\n')}
 
 ## Also building
 
-${portfolio.building.map(p => `- [${p.name}](${p.href}): ${p.text} [Source](${p.source}).`).join('\n')}
+${portfolio.building.map(p => `- [${p.name}](${p.href}): ${p.text}${p.source ? ` [Source](${p.source}).` : ''}`).join('\n')}
 
 More operator tools in [Nuthatch](https://github.com/nuthatch-org), and protocol explainers at [Learn The Graph](https://learn-thegraph.com).
 

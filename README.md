@@ -50,7 +50,7 @@ Designed and built Graphcast at GraphOps, using Rust, Waku and libp2p. Built Sub
 
 ## Also building
 
-- [Lodestar](https://lodestar-dashboard.com): A dashboard for The Graph indexers. Turns protocol data into an interface an operator can use. [Source](https://github.com/nuthatch-org/lodestar).
+- [Lodestar](https://lodestar-dashboard.com): A dashboard for The Graph indexers. Turns protocol data into an interface an operator can use.
 - [redstart](https://redstart-lang.com): A typed language for subgraphs. Schema, manifest and mappings in one source, compiled to AssemblyScript for the existing Graph toolchain. [Source](https://github.com/nuthatch-org/redstart).
 - [yatr](https://yetanothertaskrunner.com): A task runner in one Rust binary, with content-addressed caching, optional signing for its native cache protocol and REAPI HTTP cache support. [Source](https://github.com/cargopete/yatr).
 

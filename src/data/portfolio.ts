@@ -84,7 +84,6 @@ export const portfolio = {
       name: 'Lodestar', kind: 'Indexer operations',
       text: 'A dashboard for The Graph indexers. Turns protocol data into an interface an operator can use.',
       tags: 'TypeScript · data products', href: 'https://lodestar-dashboard.com',
-      source: 'https://github.com/nuthatch-org/lodestar',
     },
     {
       name: 'redstart', kind: 'Language tooling',
