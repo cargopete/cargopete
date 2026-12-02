@@ -88,7 +88,7 @@ const { contact } = resume;
             <h3><a href={project.href}>{project.name}</a></h3>
             <p>{project.text}</p>
             <span class="project-stack">{project.tags}</span>
-            <div class="evidence-links"><a href={project.href}>Visit project <span aria-hidden="true">↗</span></a><a href={project.source}>Source <span aria-hidden="true">↗</span></a></div>
+            <div class="evidence-links"><a href={project.href}>Visit project <span aria-hidden="true">↗</span></a>{project.source && <a href={project.source}>Source <span aria-hidden="true">↗</span></a>}</div>
           </article>
         ))}
       </div>
