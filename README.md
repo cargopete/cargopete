@@ -6,6 +6,8 @@ Senior Rust engineer. Sofia, Bulgaria. Remote since 2019.
 
 **bloodrust** is an extreme-performance Rust stack: Cranelift + fast-linker dev builds, ThinLTO + PGO + BOLT + SIMD release builds, Miri + differential oracle CI gates for coding agents, and optional Blood C-FFI hot kernels wherever Blood beats bare-metal Rust.
 
+Site: **[bloodrust.dev](https://bloodrust.dev)**. Agents: start from [bloodrust.dev/llms.txt](https://bloodrust.dev/llms.txt).
+
 <p align="left">
   <img src="./assets/bloody-rust-logo-flat.jpg" alt="bloodrust gear mark" width="120" />
   <img src="./assets/bloodrust-mascot-shinigami.jpg" alt="Crimson Shinigami mascot" width="200" />
