@@ -10,7 +10,6 @@ Site: **[bloodrust.dev](https://bloodrust.dev)**. Agents: start from [bloodrust.
 
 <p align="left">
   <img src="./assets/bloody-rust-logo-flat.jpg" alt="bloodrust gear mark" width="120" />
-  <img src="./assets/bloodrust-mascot-shinigami.jpg" alt="Crimson Shinigami mascot" width="200" />
 </p>
 
 ## Featured stack
