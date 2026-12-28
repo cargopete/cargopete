@@ -16,7 +16,7 @@ Site: **[bloodrust.dev](https://bloodrust.dev)**. Agents: start from [bloodrust.
 
 | Repo | Focus |
 | --- | --- |
-| [`cargopete/bloodrust`](https://github.com/cargopete/bloodrust) | Extreme-performance Rust stack |
+| [`bloodrustdev/bloodrust`](https://github.com/bloodrustdev/bloodrust) | Extreme-performance Rust stack |
 | [`nuthatch-org/nuthatch`](https://github.com/nuthatch-org/nuthatch) | Local-first onchain indexer (Rust + Parquet + SQL) |
 | [`nuthatch-org/burrmill`](https://github.com/nuthatch-org/burrmill) | Bare-metal Rust SQL/Parquet engine targeting DuckDB with bit-for-bit 22/22 TPC-H oracle parity |
 | [`nuthatch-org/graph-node`](https://github.com/nuthatch-org/graph-node) | Drop-in `bloodrust` fork with 100% PoI determinism |
