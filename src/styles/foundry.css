@@ -3,8 +3,9 @@
    instrument rules are left out. Every colour, size and radius comes from the tokens. */
 
 /* kicker + heading: the stamped plate above every section */
-.fd-kicker { font-family: var(--font-mono); font-size: 0.625rem; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.625rem; display: flex; align-items: center; gap: 8px; }
-.fd-h1 { font-family: var(--font-display); font-weight: 500; font-size: 1.875rem; line-height: 1.12; letter-spacing: -0.04em; margin: 0 0 0.75rem; text-wrap: balance; }
+.fd-kicker, .fd-stat-l { font: var(--label); letter-spacing: var(--label-spacing); text-transform: uppercase; color: var(--gold); }
+.fd-kicker { margin: 0 0 0.625rem; display: flex; align-items: center; gap: 8px; }
+.fd-h1 { margin: 0 0 0.75rem; text-wrap: balance; }
 .fd-lede { color: var(--text-muted); font-size: 1rem; line-height: 1.6; margin: 0; max-width: 60ch; }
 
 /* buttons */
@@ -28,7 +29,7 @@
 /* stat grid: cells drawn by hairlines, not boxes */
 .fd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
 .fd-stat { background: var(--bg-elev); padding: 16px 18px; min-width: 0; }
-.fd-stat-l { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.fd-stat-l { margin: 0 0 6px; }
 .fd-stat-n { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fd-stat-n .u { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.02em; margin-left: 4px; }
 .fd-stat-s { color: var(--text-muted); font-size: 0.889rem; line-height: 1.5; margin: 4px 0 0; }

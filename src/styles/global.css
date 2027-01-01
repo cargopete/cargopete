@@ -1,15 +1,4 @@
-/* ==========================================================================
-   cargopete.com, in the Foundry house style.
-
-   The token block below is foundry/tokens.css (generated from tokens.json),
-   verbatim. Edit the tokens in Foundry and re-copy them here, so every site in
-   the house style stays identical. The aliases after it keep the names this
-   site used before Foundry; do not write new rules against them.
-
-   Self-hosted variable fonts, subset with fonttools to the glyphs this page
-   actually uses. No CDN, no phone-home.
-   ========================================================================== */
-
+@import './brick-tokens.css';
 @import './foundry.css';
 
 @font-face {
@@ -19,96 +8,15 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'JetBrains Mono';
-  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
 
-/* ============================ FOUNDRY - BEGIN ============================= */
-:root, [data-theme='dark'] {
-  --bg: #171614;
-  --bg-elev: #201f1c;
-  --bg-code: #1b1a17;
-  --bg-inset: #262420;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-hi: rgba(255, 255, 255, 0.16);
-  --text: #ece9e3;
-  --text-muted: #9c978c;
-  --text-faint: #6e6a61;
-  --accent: #d0704f;
-  --accent-ink: #f2cbbb;
-  --on-accent: #171614;
-  --pale-accent-bg: rgba(208, 112, 79, 0.12);
-  --bad: #e36b6b;
-  --bad-ink: #f5c4c4;
-  --pale-bad-bg: rgba(227, 107, 107, 0.12);
-  --ok: #86b592;
-  --warn: #cdb06a;
-  --metal-copper: #b8734a;
-  --metal-brass: #a8863a;
-  --metal-iron: #2a2622;
-  --metal-verdigris: #5f8f7a;
-  --material-bakelite: #2b1c14;
-  --glow-valve: #ff8a4c;
-  color-scheme: dark;
-}
-:root[data-theme='light'] {
-  --bg: #fbfbfa;
-  --bg-elev: #ffffff;
-  --bg-code: #f7f6f3;
-  --bg-inset: #f2f1ec;
-  --border: #eaeaea;
-  --border-hi: rgba(0, 0, 0, 0.14);
-  --text: #2f3437;
-  --text-muted: #57554f;
-  --text-faint: #6e6b64;
-  --accent: #a8481f;
-  --accent-ink: #7a3217;
-  --on-accent: #fbfbfa;
-  --pale-accent-bg: #f7e6de;
-  --bad: #b3261e;
-  --bad-ink: #8c1d17;
-  --pale-bad-bg: #fbe4e2;
-  --ok: #346538;
-  --warn: #8a6400;
-  color-scheme: light;
-}
 :root {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, "Helvetica Neue", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-18: 72px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-pill: 999px;
-  --shadow-float: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
-}
-/* ============================= FOUNDRY - END ============================== */
-
-/* Site geometry, and the pre-Foundry names kept as aliases. */
-:root {
-  --maxw: 72rem;
+  --font-display: var(--display);
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
   --gutter: var(--space-6);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius: var(--radius-md);
-  --display: var(--font-display);
-  --sans: var(--font-sans);
-  --mono: var(--font-mono);
   --rust: var(--accent);
   --pale-rust-bg: var(--pale-accent-bg);
   --pale-blue-bg: var(--pale-accent-bg);
-  --pale-green-bg: color-mix(in srgb, var(--ok) 12%, transparent);
-  --pale-warn-bg: color-mix(in srgb, var(--warn) 12%, transparent);
 }
 @media (max-width: 540px) {
   :root { --gutter: var(--space-4); }
@@ -130,27 +38,16 @@ html {
 
 body {
   margin: 0;
-  background: transparent;
+  background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 0.889rem;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
+  font: var(--body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
-  margin: 0;
-}
-h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.03; }
-h2 { font-size: 1.875rem; }
-h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.03em; }
+h1, h2 { font: var(--heading); letter-spacing: var(--heading-spacing); margin: 0; }
+h3 { font: 700 1.25rem/1.25 var(--sans); letter-spacing: -0.012em; margin: 0; }
 
 p { margin: 0; }
 a { color: var(--accent); text-decoration: none; }
@@ -220,10 +117,10 @@ header {
 .nav { display: flex; align-items: center; gap: 1.5rem; width: 100%;
        max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 /* The wordmark: lowercase, display at 600, tracked -0.06em. */
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display);
+.brand { display: flex; align-items: center; gap: 10px; font-family: "Space Grotesk", var(--sans);
          font-weight: 600; font-size: 1.25rem; letter-spacing: -0.06em; color: var(--text); }
 .brand:hover { text-decoration: none; }
-.brand svg { width: 1.4rem; height: 1.4rem; color: var(--accent); flex-shrink: 0; }
+.brand svg { width: 1.4rem; height: 1.4rem; color: var(--brick); flex-shrink: 0; }
 .nav-links { display: flex; gap: 1.4rem; margin-left: auto; font-size: 0.889rem; color: var(--text-muted); }
 .nav-links a { color: inherit; transition: color 0.18s var(--ease); }
 .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -232,7 +129,7 @@ header {
 
 /* --- hero --------------------------------------------------------------- */
 .scope > * { min-width: 0; }
-.display    { font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1.03; max-width: 18ch; }
+.display    { max-width: 18ch; }
 .display-sm { max-width: 22ch; }
 .lede { font-size: 1rem; line-height: 1.6; color: var(--text-muted); max-width: 40ch; margin: 1.4rem 0 2rem; }
 .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
@@ -253,7 +150,7 @@ header {
                                       color-mix(in srgb, var(--bg) 70%, transparent) 25%, transparent 42%,
                                       transparent 78%, var(--bg) 100%); }
 .scan { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.2;
-  background: repeating-linear-gradient(180deg, transparent 0, transparent 2px, rgba(0, 0, 0, 0.35) 3px, transparent 4px); }
+  background: repeating-linear-gradient(180deg, transparent 0, transparent 2px, color-mix(in srgb, var(--shadow) 35%, transparent) 3px, transparent 4px); }
 
 /* The ambient layer: workbench parts in the side margins, behind everything.
    The ground lives on <html> so a transparent body lets it show through. */
@@ -279,7 +176,7 @@ header { position: sticky; z-index: 30; }
 .job-head h3 a:hover { color: var(--accent); text-decoration: none; }
 .job-role { color: var(--text-muted); font-size: 0.889rem; }
 /* Dates on a CV are load-bearing, so --text-muted, never --text-faint. */
-.job-when { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em;
+.job-when { font: var(--label); letter-spacing: var(--label-spacing);
             text-transform: uppercase; color: var(--text-muted); margin-top: 0.4rem; }
 .job ul { list-style: none; margin: 0.9rem 0 0; padding: 0;
           display: flex; flex-direction: column; gap: 0.5rem; }
@@ -293,8 +190,7 @@ header { position: sticky; z-index: 30; }
 .scope { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
 .scope-col { background: var(--bg-elev); border: 1px solid var(--border);
              border-radius: var(--radius-md); padding: var(--space-6); }
-.scope-label { font-family: var(--font-mono); font-size: 0.625rem;
-               letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+.scope-label { font: var(--label); letter-spacing: var(--label-spacing); text-transform: uppercase; margin-bottom: 1rem; }
 .scope-label--in  { color: var(--ok); }
 .scope-label--out { color: var(--accent); }
 .scope-col ul { list-style: none; margin: 0; padding: 0;
@@ -332,8 +228,8 @@ footer { border-top: 1px solid var(--border); padding-block: 2.2rem; }
 .shelf:last-child { border-bottom: 1px solid var(--border); }
 .shelf-head { display: flex; align-items: baseline; gap: 1.4rem; }
 .shelf-num {
-  font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--accent);
+  font: var(--label); letter-spacing: var(--label-spacing);
+  text-transform: uppercase; color: var(--gold);
   flex: 0 0 8.5rem; padding-top: 0.35rem; font-variant-numeric: tabular-nums;
 }
 .shelf-body { flex: 1 1 auto; min-width: 0; }
@@ -373,7 +269,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
 .portfolio-grid { display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 64px; align-items: center; }
 .portfolio-grid > *, .experience-grid > *, .project-grid > *, .quote-grid > * { min-width: 0; }
 .hero-role { color: var(--text-muted); font-size: 1rem; margin-bottom: 10px; }
-.portfolio-title { line-height: 1.06; letter-spacing: -0.055em; }
+.portfolio-title { font: var(--headline); letter-spacing: var(--headline-spacing); }
 .portfolio-tagline {
   font-family: var(--font-display); font-weight: 500;
   font-size: clamp(1.25rem, 2.6vw, 1.75rem); line-height: 1.25;
@@ -383,7 +279,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
 .portfolio-intro { max-width: 45ch; font-size: 1rem; color: var(--text-muted); margin: 0 0 26px; }
 .portfolio-headline { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); margin: 22px 0 14px; }
 .install { margin-top: 24px; }
-.install-label { font: 0.625rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.install-label { font: var(--label); color: var(--gold); text-transform: uppercase; letter-spacing: var(--label-spacing); margin-bottom: 6px; }
 .install-cmd { margin: 0; padding: 12px 14px; background: var(--bg-inset); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.722rem; line-height: 1.6; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
 .hero-stats { grid-template-columns: 1fr; }
 .selected-work { padding-bottom: 0; }
@@ -399,7 +295,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
 .case-content h4 { font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 26px; }
 .case-details { margin: 0; }
 .case-details > div { margin-bottom: 20px; }
-.case-details dt { font: 0.625rem var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.case-details dt { font: var(--label); color: var(--gold); text-transform: uppercase; letter-spacing: var(--label-spacing); margin-bottom: 6px; }
 .case-details dd { margin: 0; color: var(--text-muted); font-size: 0.889rem; }
 .evidence-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 24px; font-size: 0.889rem; }
 .evidence-links a { text-decoration: underline; text-decoration-color: var(--border-hi); text-underline-offset: 5px; }
@@ -463,7 +359,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
   color: var(--text-muted);
 }
 .quote-meta time, .user-quote-meta time {
-  letter-spacing: 0.06em;
+  font: var(--label); letter-spacing: var(--label-spacing);
   text-transform: uppercase;
 }
 .quote-meta a, .user-quote-meta a {
@@ -478,7 +374,6 @@ section[id], article[id] { scroll-margin-top: 140px; }
 .user-quote-meta > span { color: var(--text); letter-spacing: 0; }
 .quote-meta a:hover, .user-quote-meta a:hover { text-decoration-color: var(--accent); }
 .user-cluster { margin-top: var(--space-12); }
-.user-cluster > .fd-kicker { font-weight: 400; }
 .user-quotes { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--border); }
 .user-quote {
   display: grid;
@@ -494,7 +389,6 @@ section[id], article[id] { scroll-margin-top: 140px; }
 .discord-quotes .user-quote { grid-template-columns: 1fr; gap: 6px; }
 .discord-quotes .user-quote-meta { justify-content: flex-start; }
 .credit-row { margin-top: var(--space-12); }
-.credit-row > .fd-kicker { font-weight: 400; }
 .credits {
   list-style: none;
   margin: 8px 0 0;
@@ -531,7 +425,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
 }
 @media print {
   header, footer, .hero-stats, .btn-row, .cta-row, .links { display: none; }
-  body { background: white; color: black; }
+  body { background: var(--bg); color: var(--text); }
   section { padding-block: 20px; }
   .reveal { opacity: 1; transform: none; }
   .case-study, .project-note, .quote-card, .user-quote, .credits li { break-inside: avoid; }

@@ -1,21 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-olive-theme="day">
 <head>
 <meta charset="utf-8">
 <title>{{title}}</title>
 <style>
+{{tokens}}
   @font-face { font-family: 'Plex Sans'; font-weight: 400; src: url('{{font.sans400}}') format('woff2'); }
   @font-face { font-family: 'Plex Sans'; font-weight: 600; src: url('{{font.sans600}}') format('woff2'); }
   @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url('{{font.mono400}}') format('woff2'); }
   @font-face { font-family: 'Plex Mono'; font-weight: 600; src: url('{{font.mono600}}') format('woff2'); }
 
   :root {
-    --ground: #fbfbf9;
-    --ink: #1b1b19;
-    --muted: #66665f;
-    --faint: #8b8b84;
-    --rule: #d4d4cd;
-    --spine: #2e6b4c;
+    --ground: var(--bg);
+    --ink: var(--text);
+    --muted: var(--text-muted);
+    --faint: var(--text-faint);
+    --rule: var(--border);
+    --spine: var(--accent);
   }
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }

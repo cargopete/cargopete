@@ -48,10 +48,9 @@ const fmt = (d: Date) =>
     color: var(--text-muted); margin-bottom: 1.6rem; border-bottom: 0;
   }
   .prose .back:hover { color: var(--text); text-decoration: none; }
-  h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.08;
-       margin-bottom: 0.4rem; letter-spacing: -0.04em; }
+  h1 { margin-bottom: 0.4rem; }
   .prose .meta {
-    font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.12em;
+    font: var(--label); letter-spacing: var(--label-spacing);
     text-transform: uppercase; color: var(--text-muted); margin: 0.7rem 0 2.6rem;
   }
   .prose .foot-note { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.02em;
@@ -62,9 +61,9 @@ const fmt = (d: Date) =>
   /* --- markdown body --------------------------------------------------- */
   .prose :global(p) { color: var(--text-muted); font-size: 1rem; line-height: 1.75; margin-bottom: 1.35rem; }
   .prose :global(p:first-of-type) { color: var(--text); }
-  .prose :global(h2) { font-size: 1.375rem; letter-spacing: -0.03em; color: var(--text);
+  .prose :global(h2) { color: var(--text);
                        margin: 2.8rem 0 1rem; line-height: 1.25; }
-  .prose :global(h3) { font-size: 1.125rem; letter-spacing: -0.03em; color: var(--text);
+  .prose :global(h3) { font-size: 1.125rem; color: var(--text);
                        margin: 2rem 0 0.75rem; }
   .prose :global(a) { color: var(--accent);
                       border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -89,8 +88,9 @@ const fmt = (d: Date) =>
     border-bottom: 1px solid var(--border); padding: 0.6rem 0.8rem 0.6rem 0;
     text-align: left; color: var(--text-muted);
   }
-  .prose :global(th) { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.6875rem;
-                       letter-spacing: 0.02em; text-transform: uppercase; font-weight: 400; }
+  .prose :global(th) {
+    font: var(--label); letter-spacing: var(--label-spacing); text-transform: uppercase;
+  }
 
   /* --- code ------------------------------------------------------------- */
   .prose :global(code) {

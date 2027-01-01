@@ -1,4 +1,5 @@
 ---
+import tokens from '../styles/brick-tokens.css?raw';
 import '../styles/global.css';
 import { resume } from '../data/resume';
 
@@ -8,6 +9,10 @@ interface Props {
   ambient?: boolean;
 }
 const { title, description, ambient = false } = Astro.props;
+// Browser chrome takes the dark ground; paper takes the light theme.
+const themeColor = tokens.match(/--bg:\s*([^;]+);/)![1];
+const dayTokens = tokens.match(/\.olive-day\s*\{([^}]*)\}/)![1];
+const printTheme = `@media print { :root:root { ${dayTokens} } }`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const nav = [
@@ -27,7 +32,7 @@ const person = {
 };
 ---
 <!doctype html>
-<html lang="en" data-palette="brick">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,10 +42,9 @@ const person = {
   <link rel="alternate" type="application/rss+xml" title="Petko (Pete) Pavlovski" href="/rss.xml" />
   <slot name="head" />
 
-  <!-- Preload both faces: they are render-blocking for the mono labels and the
-       terminal, which is most of what the page is. -->
+  <!-- Preload the display and wordmark faces: they are most of what the page shows. -->
+  <link rel="preload" href="/fonts/bodoni-moda-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Favicons, drawn from the same geometry as the nav mark. SVG first for any
        browser that takes it, .ico for the ones that still ask, PNG for iOS. -->
@@ -48,7 +52,8 @@ const person = {
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#171614" />
+  <meta name="theme-color" content={themeColor} />
+  <style is:inline set:html={printTheme}></style>
   <meta property="og:type" content="profile" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
