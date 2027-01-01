@@ -5,9 +5,8 @@ import { resume } from '../data/resume';
 interface Props {
   title: string;
   description: string;
-  ambient?: boolean;
 }
-const { title, description, ambient = false } = Astro.props;
+const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const nav = [
@@ -27,9 +26,13 @@ const person = {
 };
 ---
 <!doctype html>
-<html lang="en" data-palette="brick">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
+  <!-- Theme before first paint: light only if the reader chose it last time. -->
+  <script is:inline>
+    try { if (localStorage.getItem('olive-theme') === 'day') document.documentElement.setAttribute('data-olive-theme', 'day'); } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
@@ -37,10 +40,9 @@ const person = {
   <link rel="alternate" type="application/rss+xml" title="Petko (Pete) Pavlovski" href="/rss.xml" />
   <slot name="head" />
 
-  <!-- Preload both faces: they are render-blocking for the mono labels and the
-       terminal, which is most of what the page is. -->
+  <!-- Preload the display and wordmark faces: they are most of what the page shows. -->
+  <link rel="preload" href="/fonts/bodoni-moda-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Favicons, drawn from the same geometry as the nav mark. SVG first for any
        browser that takes it, .ico for the ones that still ask, PNG for iOS. -->
@@ -48,7 +50,7 @@ const person = {
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#171614" />
+  <meta name="theme-color" content="#16161A" />
   <meta property="og:type" content="profile" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -63,7 +65,6 @@ const person = {
 
 </head>
 <body>
-  {ambient && <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>}
   <a class="skip" href="#main">Skip to content</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -81,6 +82,7 @@ const person = {
           <a href={l.href} aria-current={!l.href.includes('#') && path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
         ))}
       </div>
+      <button class="theme-toggle fd-btn fd-btn--ghost" type="button" data-theme-toggle aria-label="Switch to the light theme">Light</button>
       <a class="nav-cta fd-btn fd-btn--primary" href="/#contact">Contact</a>
     </nav>
   </header>
@@ -122,25 +124,28 @@ const person = {
       targets.forEach((el) => io.observe(el));
     }
   </script>
-  <script is:inline type="module">
-    // Scenery, never content: loaded after first paint from this site, and if
-    // WebGL or the import fails the page is already complete without it.
-    const hero = document.getElementById('landscape');
-    const ambient = document.getElementById('ambient');
-    if (hero || ambient) {
-      const go = () => import('/foundry/scenes.js').then((S) => {
-        try { if (hero) S.createWorkbench(hero); } catch (e) { hero.remove(); }
-        try {
-          if (ambient) {
-            const wrap = document.querySelector('main .wrap');
-            S.createAmbient(ambient, { kit: 'workbench', contentWidth: wrap ? wrap.getBoundingClientRect().width : 1296 });
-          }
-        } catch (e) { ambient.remove(); }
-      }).catch(() => {});
-      const later = () => requestAnimationFrame(() => setTimeout(go));
-      if (document.readyState === 'complete') later();
-      else addEventListener('load', later, { once: true });
-    }
+  <script is:inline>
+    // Theme toggle: dark by default; light only when chosen. The choice is
+    // kept in localStorage under olive-theme, as "day" or "night".
+    (function () {
+      var root = document.documentElement;
+      var btn = document.querySelector('[data-theme-toggle]');
+      if (!btn) return;
+      function sync() {
+        var day = root.getAttribute('data-olive-theme') === 'day';
+        btn.textContent = day ? 'Dark' : 'Light';
+        btn.setAttribute('aria-label', day ? 'Switch to the dark theme' : 'Switch to the light theme');
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+      }
+      btn.addEventListener('click', function () {
+        var toDay = root.getAttribute('data-olive-theme') !== 'day';
+        if (toDay) root.setAttribute('data-olive-theme', 'day');
+        else root.removeAttribute('data-olive-theme');
+        try { localStorage.setItem('olive-theme', toDay ? 'day' : 'night'); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
   </script>
 </body>
 </html>

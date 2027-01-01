@@ -2,7 +2,7 @@
   <!-- The brand mark: a shell prompt. Same glyph as the nav, drawn rather than
        imported, on the mandated ground in the brick accent.
        Geometry is mirrored in scripts/make-favicon.py - change both together. -->
-  <rect width="64" height="64" rx="14" fill="#171614"/>
+  <rect width="64" height="64" rx="14" fill="#16161A"/>
   <g fill="none" stroke="#d0704f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
     <path d="M15 18 L28 32 L15 46"/>
     <path d="M35 46 L50 46"/>

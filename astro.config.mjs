@@ -10,6 +10,21 @@ export default defineConfig({
   markdown: {
     // Built from the brick tokens, since every stock theme spends blue.
     shikiConfig: {
+      // Astro forwards transformers to Shiki. Resolve code colors in the browser
+      // so existing blocks follow the reader's theme without re-highlighting.
+      transformers: [{
+        preprocess(_, options) {
+          options.colorReplacements = {
+            '#1b1a17': 'var(--bg-code)',
+            '#ece9e3': 'var(--text)',
+            '#9c978c': 'var(--text-muted)',
+            '#d0704f': 'var(--gold)',
+            '#86b592': 'var(--ok)',
+            '#cdb06a': 'var(--warn)',
+            '#f2cbbb': 'var(--accent-ink)',
+          };
+        },
+      }],
       theme: {
         name: 'brick',
         type: 'dark',

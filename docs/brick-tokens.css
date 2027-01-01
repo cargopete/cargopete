@@ -1,0 +1,138 @@
+/* Brick tokens: brick, terracotta and dark grey. Shared by Lodestar, Nuthatch and cargopete.com.
+   Spec: docs/brick-palette.md. docs/brick-tokens.css and public/brick-tokens.css are copies of this file.
+   Dark is the default; [data-olive-theme="day"] on <html> (or .olive-day) is the light theme. */
+
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/fonts/bodoni-moda-latin-wght.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ground and surfaces: dark grey */
+  --bg: #16161A;
+  --bg-elev: #1C1C22;
+  --bg-code: #23232A;
+  --bg-inset: #23232A;
+  --border: #34343E;
+  --border-hi: #73737F;
+
+  /* ink */
+  --text: #FFFFFF;
+  --text-muted: #BDBBC5;
+  --text-faint: #9A9AAA;
+
+  /* brick: the exact colour of the Lodestar mark */
+  --brick: #D0704F;
+  --brick-deep: #8F4631;
+  --brick-hsl: 15.35, 57.82%, 56.27%;
+  --accent: #D0704F;
+  --accent-ink: #F2B49C;
+  --on-accent: #16161A;
+
+  /* terracotta: eyebrows and labels */
+  --gold: #E29070;
+  --gold-hi: #F2B49C;
+
+  /* status */
+  --ok: #DCCDB4;
+  --warn: #E8A84C;
+  --bad: #FF7385;
+  --bad-ink: #FFB3BD;
+
+  --pale-accent-bg: #2E201D;
+  --pale-bad-bg: #38222A;
+  --pale-warn-bg: #362B1D;
+  --pale-green-bg: #2E2B28;
+
+  /* chart series; series 1 is --accent */
+  --series-2: #DCCDB4;
+  --series-3: #8E8E9E;
+  --series-4: #E8A84C;
+  --series-5: #F2B49C;
+
+  --shadow: #000000;
+
+  /* type, after bloodrust.dev */
+  --display: Didot, "Bodoni 72", "Bodoni Moda", "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --body: 400 16px/1.55 var(--sans);
+  --label: 600 12px/1.6 var(--mono);
+  --label-spacing: 0.14em;
+  --headline: 800 clamp(40px, 4.8vw, 64px)/0.99 var(--display);
+  --heading: 800 28px/1.15 var(--display);
+  --headline-spacing: -0.015em;
+  --heading-spacing: -0.005em;
+
+  /* geometry (Lodestar's own, unchanged) */
+  --maxw: 72rem;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --radius: var(--radius-md);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-18: 72px;
+  --shadow-float: none;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-olive-theme="day"], .olive-day {
+  color-scheme: light;
+
+  --bg: #F8F5F3;
+  --bg-elev: #FFFFFF;
+  --bg-code: #EFE9E6;
+  --bg-inset: #EFE9E6;
+  --border: #DCD1CC;
+  --border-hi: #83756E;
+
+  --text: #1C1B1F;
+  --text-muted: #4F4A50;
+  --text-faint: #625C64;
+
+  --brick: #D0704F;
+  --brick-deep: #8F4631;
+  --accent: #9B452B;
+  --accent-ink: #763220;
+  --on-accent: #FFFFFF;
+
+  --gold: #8F3F27;
+  --gold-hi: #763220;
+
+  --ok: #5C4D36;
+  --warn: #7F4F00;
+  --bad: #A81F3A;
+  --bad-ink: #831530;
+
+  --pale-accent-bg: #F6E3DB;
+  --pale-bad-bg: #FBE3E6;
+  --pale-warn-bg: #F8EBD3;
+  --pale-green-bg: #EEE7DA;
+
+  --series-2: #5C4D36;
+  --series-3: #77727F;
+  --series-4: #9A6400;
+  --series-5: #763220;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --headline: 800 40px/1.01 var(--display);
+    --heading: 800 23px/1.15 var(--display);
+  }
+}
+@media (max-width: 480px) {
+  :root { --headline: 800 35px/1.01 var(--display); }
+}

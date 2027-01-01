@@ -16,7 +16,7 @@ import struct
 import zlib
 from pathlib import Path
 
-BG = (0x17, 0x16, 0x14)      # --bg
+BG = (0x16, 0x16, 0x1A)      # --bg
 FG = (0xd0, 0x70, 0x4f)      # --accent, brick
 
 # Geometry in the SVG's 64-unit box: a rounded plate, a chevron, an underscore.
