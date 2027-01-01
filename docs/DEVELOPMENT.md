@@ -49,7 +49,7 @@ draft: false
 
 ## Design and assets
 
-The site uses Foundry, the house style shared with Lodestar and nuthatch-indexer.com. `src/styles/global.css` carries the canonical tokens between the `FOUNDRY` markers; change the tokens in Foundry and copy them across. `src/styles/foundry.css` contains the components. Site-specific layout rules sit below the tokens, with rem typography and a 112.5% root. Retain readable contrast, keyboard focus, reduced-motion support and useful content without JavaScript.
+The palette and type are shared with Lodestar and Nuthatch: see `docs/brick-palette.md`. `src/styles/brick-tokens.css` is the only file that defines colours (`docs/brick-tokens.css` is a copy). `npm run check` runs `scripts/colors.test.mjs`, which fails on a hard-coded colour anywhere else. The favicon SVG and web manifest are static, so the test requires their values to match the tokens. Components are the Foundry ones in `src/styles/foundry.css`; site layout rules are in `src/styles/global.css`. Retain readable contrast, keyboard focus, reduced-motion support and useful content without JavaScript.
 
 The homepage retains Foundry’s workbench scenery behind the hero. Home, writing and resume pages retain ambient parts in the margins; posts remain still. `public/foundry/scenes.js` is vendored from Foundry and loaded after first paint. If WebGL or the import fails, all content remains available. Re-copy the module when Foundry changes.
 

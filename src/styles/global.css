@@ -38,7 +38,7 @@ html {
 
 body {
   margin: 0;
-  background: transparent;
+  background: var(--bg);
   color: var(--text);
   font: var(--body);
   -webkit-font-smoothing: antialiased;
@@ -135,9 +135,26 @@ header {
 .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
+/* The hero is a full-bleed workbench scene behind the copy, as on the nuthatch
+   analytics Overview: a ground gradient from the left so the copy reads, and
+   scanlines. With no WebGL it is the plain ground and the copy is unchanged. */
 .hero { position: relative; min-height: calc(100svh - 4.5rem); display: flex; align-items: center;
         overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--border);
         padding-block: 4rem; }
+.hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; display: block; }
+.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 94%, transparent) 0%,
+                                     color-mix(in srgb, var(--bg) 88%, transparent) 38%,
+                                     color-mix(in srgb, var(--bg) 55%, transparent) 56%, transparent 72%),
+              linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+                                      color-mix(in srgb, var(--bg) 70%, transparent) 25%, transparent 42%,
+                                      transparent 78%, var(--bg) 100%); }
+.scan { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.2;
+  background: repeating-linear-gradient(180deg, transparent 0, transparent 2px, color-mix(in srgb, var(--shadow) 35%, transparent) 3px, transparent 4px); }
+
+/* The ambient layer: workbench parts in the side margins, behind everything.
+   The ground lives on <html> so a transparent body lets it show through. */
+.ambient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; transition: opacity 600ms; }
 header, main, footer { position: relative; z-index: 1; }
 header { position: sticky; z-index: 30; }
 
@@ -224,11 +241,14 @@ footer { border-top: 1px solid var(--border); padding-block: 2.2rem; }
 .shelf-meta a.fd-badge:hover { text-decoration: none; color: var(--text); }
 
 /* --- responsive --------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 88%, transparent) 55%, color-mix(in srgb, var(--bg) 92%, transparent) 78%, var(--bg) 100%); }
+}
 @media (max-width: 920px) {
   /* The links drop to a second row rather than vanish: there is no menu button to stand in for them. */
-  .nav { flex-wrap: wrap; gap: 8px 10px; padding-block: 12px; }
-  .theme-toggle { margin-left: auto; }
-  .nav .fd-btn { padding-inline: 10px; }
+  .nav { flex-wrap: wrap; gap: 8px 20px; padding-block: 12px; }
+  .nav-cta { margin-left: auto; }
   .nav-links { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 6px 20px; }
   .scope { grid-template-columns: 1fr; }
 }
@@ -405,7 +425,7 @@ section[id], article[id] { scroll-margin-top: 140px; }
 }
 @media print {
   header, footer, .hero-stats, .btn-row, .cta-row, .links { display: none; }
-  body { background: white; color: black; }
+  body { background: var(--bg); color: var(--text); }
   section { padding-block: 20px; }
   .reveal { opacity: 1; transform: none; }
   .case-study, .project-note, .quote-card, .user-quote, .credits li { break-inside: avoid; }

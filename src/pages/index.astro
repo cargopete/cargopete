@@ -6,10 +6,13 @@ import { resume } from '../data/resume';
 const { contact } = resume;
 ---
 <Layout
+  ambient
   title="Petko Pavlovski | Senior Rust engineer | Databases and query engines"
   description="Petko (Pete) Pavlovski, senior Rust engineer. Databases and query engines. burrmill is a SQL engine in Rust over Parquet. Also nuthatch, kitbag, Matchstick and Graphcast. Sofia, remote."
 >
   <section id="top" class="portfolio-hero hero">
+    <canvas class="hero-scene" id="landscape" aria-hidden="true"></canvas>
+    <div class="scan" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-heading rise rise-1">
         <p class="fd-kicker">Petko (Pete) Pavlovski</p>

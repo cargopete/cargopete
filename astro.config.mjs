@@ -10,32 +10,17 @@ export default defineConfig({
   markdown: {
     // Built from the brick tokens, since every stock theme spends blue.
     shikiConfig: {
-      // Astro forwards transformers to Shiki. Resolve code colors in the browser
-      // so existing blocks follow the reader's theme without re-highlighting.
-      transformers: [{
-        preprocess(_, options) {
-          options.colorReplacements = {
-            '#1b1a17': 'var(--bg-code)',
-            '#ece9e3': 'var(--text)',
-            '#9c978c': 'var(--text-muted)',
-            '#d0704f': 'var(--gold)',
-            '#86b592': 'var(--ok)',
-            '#cdb06a': 'var(--warn)',
-            '#f2cbbb': 'var(--accent-ink)',
-          };
-        },
-      }],
       theme: {
         name: 'brick',
         type: 'dark',
-        colors: { 'editor.background': '#1b1a17', 'editor.foreground': '#ece9e3' },
+        colors: { 'editor.background': 'var(--bg-code)', 'editor.foreground': 'var(--text)' },
         tokenColors: [
-          { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#9c978c', fontStyle: 'italic' } },
-          { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.operator.new'], settings: { foreground: '#d0704f' } },
-          { scope: ['string', 'string.quoted', 'markup.inline.raw'], settings: { foreground: '#86b592' } },
-          { scope: ['constant.numeric', 'constant.language', 'constant.character', 'support.constant'], settings: { foreground: '#cdb06a' } },
-          { scope: ['entity.name.function', 'support.function', 'entity.name.type', 'support.type', 'entity.name.class'], settings: { foreground: '#f2cbbb' } },
-          { scope: ['variable', 'punctuation', 'meta.brace', 'keyword.operator'], settings: { foreground: '#ece9e3' } },
+          { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: 'var(--text-muted)', fontStyle: 'italic' } },
+          { scope: ['keyword', 'storage', 'storage.type', 'storage.modifier', 'keyword.operator.new'], settings: { foreground: 'var(--gold)' } },
+          { scope: ['string', 'string.quoted', 'markup.inline.raw'], settings: { foreground: 'var(--ok)' } },
+          { scope: ['constant.numeric', 'constant.language', 'constant.character', 'support.constant'], settings: { foreground: 'var(--warn)' } },
+          { scope: ['entity.name.function', 'support.function', 'entity.name.type', 'support.type', 'entity.name.class'], settings: { foreground: 'var(--accent-ink)' } },
+          { scope: ['variable', 'punctuation', 'meta.brace', 'keyword.operator'], settings: { foreground: 'var(--text)' } },
         ],
       },
     },

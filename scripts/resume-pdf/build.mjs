@@ -57,6 +57,7 @@ const fields = {
   date,
 };
 const markup = {
+  tokens: await readFile(join(root, 'src/styles/brick-tokens.css'), 'utf8'),
   'font.sans400': font('ibm-plex-sans', 'ibm-plex-sans-latin-400-normal.woff2'),
   'font.sans600': font('ibm-plex-sans', 'ibm-plex-sans-latin-600-normal.woff2'),
   'font.mono400': font('ibm-plex-mono', 'ibm-plex-mono-latin-400-normal.woff2'),
